@@ -1,0 +1,38 @@
+<h1 align="center">Liste des Providers</h1>
+
+<button class="btn btn-success" (click)="navigateAddProvider()">Ajouter</button>
+<br />
+
+<ng-container *ngIf="providers| async as providers">
+  <table align="center" *ngIf="providers.length > 0; else noProviders" border="2" align="center" class="table">
+    <tr>
+      <th>ID</th>
+      <th>Logo</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Address</th>
+      <th>Supprimer</th>
+      <th>Mise à jour</th>
+    </tr>
+    <tbody>
+      <tr *ngFor="let provider of providers">
+        <td>{{ provider.id}}</td>
+        <td>
+          <img *ngIf="provider.logo" [src]="'http://localhost:8081/uploads/' + provider.logo" alt="Logo"
+            style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
+          <span *ngIf="!provider.logo" style="color: #999;">No logo</span>
+        </td>
+        <td>{{ provider.name}}</td>
+        <td>{{ provider.email}}</td>
+        <td>{{ provider.address}}</td>
+        <td><a class="btn btn-danger" (click)="deleteProvider(provider.id)">Delete</a></td>
+        <td><a class="btn btn-warning" (click)="updateProvider(provider.id)">Update</a></td>
+      </tr>
+    </tbody>
+  </table>
+</ng-container>
+
+<!-- Message si aucun fournisseur trouvé -->
+<ng-template #noProviders>
+  <p style="text-align: center;">Aucun provider trouvé.</p>
+</ng-template>

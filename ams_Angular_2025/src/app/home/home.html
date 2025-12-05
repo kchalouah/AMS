@@ -1,0 +1,9 @@
+<img width=20%  [src]="srcLogo"/>
+<h2 align="center">Hello Angular</h2>
+<h3>Séance 1 : Angular</h3>
+<p>University : {{university}}</p>
+<p>Nre étudiants : {{nbrEtudiants}}</p>
+<ul>
+    <li *ngFor="let name of names">{{name|beginWithDr|uppercase}}</li>
+</ul>
+<button class="btn btn-success" (click)="display()">Cliquer</button>
